@@ -35,6 +35,8 @@ To build it yourself instead, turn on USB debugging, connect the phone and run `
 
 The bridge has to be running, and the computer awake, whenever you want to use the app.
 
+**4. Keep it running (optional, Windows).** Double-click `bridge/autostart-on.cmd` to run the bridge without a window whenever you are signed in to Windows. If it stops, it is started again in about two minutes. Its messages go to `~/.tether/bridge.log`. Double-click `bridge/autostart-off.cmd` to stop it and turn this off.
+
 ## Away from home
 
 Install [Tailscale](https://tailscale.com) on the computer and the phone and sign in to the same account on both. Then restart the bridge while the phone is still on your home network. The app picks up the computer's Tailscale address when it reconnects, without pairing again, and from then on uses whichever address answers.

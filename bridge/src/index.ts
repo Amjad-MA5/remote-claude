@@ -1,6 +1,7 @@
 import { hostname } from 'node:os';
 import { parseArgs } from 'node:util';
 import qrcode from 'qrcode-terminal';
+import { logToFile } from './background.ts';
 import { loadConfig, pairingLink, reachableHosts, resetConfig, saveConfig } from './config.ts';
 import { createBridge } from './server.ts';
 
@@ -10,6 +11,7 @@ const { values } = parseArgs({
     host: { type: 'string', multiple: true },
     pair: { type: 'boolean', default: false },
     reset: { type: 'boolean', default: false },
+    background: { type: 'boolean', default: false },
     help: { type: 'boolean', short: 'h', default: false },
   },
 });
@@ -22,9 +24,12 @@ if (values.help) {
   npm run reset             Make a new code. Phones that were paired stop working.
 
   -- --port 8765            Listen on another port.
-  -- --host my-pc.example   Add an address to the pairing code. Repeat for more.`);
+  -- --host my-pc.example   Add an address to the pairing code. Repeat for more.
+  -- --background           Write messages to ~/.tether/bridge.log instead of the screen.`);
   process.exit(0);
 }
+
+if (values.background) logToFile();
 
 const port = Number(values.port);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -71,15 +76,19 @@ bridge.server.listen(port, () => {
   const hosts = currentHosts();
   console.log(`Tether bridge is running on ${hostname()}, port ${port}.`);
   console.log(hosts.length > 0 ? `Reachable at: ${hosts.join(', ')}` : 'No network connection found.');
-  if (values.pair || values.reset || !config.paired) {
+  if (values.background) {
+    // The code is as good as a password, so it stays out of the log.
+    if (!config.paired) console.log('No phone has paired yet. To show the code: npm run pair');
+  } else if (values.pair || values.reset || !config.paired) {
     showCode(hosts);
   } else {
     console.log('Already paired. To add a phone: npm run pair');
   }
-  console.log('Press Ctrl+C to stop.');
+  if (!values.background) console.log('Press Ctrl+C to stop.');
 });
 
-for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+// SIGHUP is what closing the window sends.
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
   process.on(signal, () => {
     bridge.close();
     // Give Claude Code a moment to save before leaving.
