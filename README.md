@@ -17,7 +17,9 @@ In the app you can:
 
 You need Node 22.18 or later and [Claude Code](https://code.claude.com/docs/en/overview), signed in with your own account or API key, on the computer. The phone needs Android 8 or later.
 
-**1. Start the bridge.** On Windows, double-click `bridge/start.cmd`. Elsewhere:
+**1. Start the bridge.** On the computer, open the [project page](https://github.com/Amjad-MA5/remote-claude), click **Code → Download ZIP** and unzip it somewhere it can stay. Or use Git: `git clone https://github.com/Amjad-MA5/remote-claude.git`.
+
+On Windows, double-click `bridge/start.cmd` in that folder. Elsewhere, run this in it:
 
 ```sh
 cd bridge
