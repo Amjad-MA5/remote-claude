@@ -1,0 +1,29 @@
+{
+  "name": "tether-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs on your computer and lets the Tether Android app watch and prompt its Claude sessions.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "pair": "node src/index.ts --pair",
+    "reset": "node src/index.ts --reset",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "qrcode-terminal": "^0.12.0",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2"
+  }
+}
